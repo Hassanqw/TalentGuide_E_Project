@@ -1,0 +1,111 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Project_Dart.Areas.Identity.Data
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+<style>
+    .login-row {
+        display: flex;
+        align-items: center;
+    }
+
+    .login-user {
+        color: #ff2a2a;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .login-user:hover {
+            color: #ffffff;
+        }
+
+    .login-btn {
+        color: #fff;
+        border: 1px solid #444;
+        padding: 6px 14px;
+        border-radius: 20px;
+        text-decoration: none;
+    }
+
+        .login-btn:hover {
+            background: #ff2a2a;
+            border-color: #ff2a2a;
+            color: #fff;
+        }
+
+    .register-btn {
+        background: #ff2a2a;
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .register-btn:hover {
+            background: #cc0000;
+            color: #fff;
+        }
+
+    .logout-btn {
+        background: none;
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        padding: 0;
+    }
+
+        .logout-btn:hover {
+            color: #ff2a2a;
+        }
+
+</style>
+
+<ul class="d-flex align-items-center gap-3 mb-0 login-row">
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="list-unstyled">
+            <a id="manage"
+               class="login-user"
+               asp-area="Identity"
+               asp-page="/Account/Manage/Index">
+                Hello @UserManager.GetUserName(User)!
+            </a>
+        </li>
+
+        <li class="list-unstyled">
+            <form id="logoutForm"
+                  method="post"
+                  asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index","Home")">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="list-unstyled">
+            <a class="login-btn"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+                Login
+            </a>
+        </li>
+
+        <li class="list-unstyled">
+            <a class="register-btn"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Register
+            </a>
+        </li>
+    }
+
+</ul>

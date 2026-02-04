@@ -1,0 +1,141 @@
+﻿@model Project_Dart.Models.Uploads
+@{
+    Layout = "~/Views/Shared/_NavLayout.cshtml";
+}
+
+<style>
+    .upload-wrapper {
+        margin-top: 110px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .upload-card {
+        width: 100%;
+        max-width: 720px;
+        background: #161616;
+        border: 1px solid #2a2a2a;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 0 25px rgba(0,0,0,.6);
+    }
+
+    .upload-title {
+        color: #ff2a2a;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        color: #ccc;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .form-control,
+    .form-select {
+        background: #0f0f0f;
+        border: 1px solid #333;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: #0f0f0f;
+            color: #fff;
+            border-color: #ff2a2a;
+            box-shadow: 0 0 0 0.15rem rgba(255,0,0,.25);
+        }
+
+    .file-box {
+        border: 2px dashed #333;
+        border-radius: 12px;
+        padding: 18px;
+        background: #111;
+    }
+
+    .upload-btn-main {
+        background: #ff2a2a;
+        border: none;
+        padding: 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        width: 100%;
+        transition: .2s;
+    }
+
+        .upload-btn-main:hover {
+            background: #cc0000;
+            transform: translateY(-1px);
+        }
+
+    .text-danger {
+        font-size: 14px;
+    }
+</style>
+
+<div class="upload-wrapper">
+    <div class="upload-card">
+
+        <h3 class="upload-title">
+            <i class="fa fa-video me-2"></i>
+            Upload New Video
+        </h3>
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+            <!-- TITLE -->
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" placeholder="Enter video title">
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <!-- VIDEO FILE -->
+            <div class="mb-3 file-box">
+                <label asp-for="VideoFile" class="form-label"></label>
+                <input asp-for="VideoFile" type="file" class="form-control">
+                <span asp-validation-for="VideoFile" class="text-danger"></span>
+            </div>
+
+            <!-- THUMBNAIL -->
+            <div class="mb-3 file-box">
+                <label asp-for="ThumbnailFile" class="form-label"></label>
+                <input asp-for="ThumbnailFile" type="file" class="form-control">
+            </div>
+
+            <!-- CATEGORY -->
+            <div class="mb-3">
+                
+                <select asp-for="CategoryId"
+                        asp-items="ViewBag.CategoryId"
+                        class="form-select">
+                    <option value="">Select Category</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <!-- PRIVACY -->
+            <div class="mb-4">
+                <label asp-for="Privacy" class="form-label"></label>
+                <select asp-for="Privacy" class="form-select">
+                    <option value="0">🌍 Public</option>
+                    <option value="1">🔒 Private</option>
+                </select>
+            </div>
+
+            <button type="submit" class="upload-btn-main">
+                <i class="fa fa-upload me-2"></i>
+                Upload Video
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

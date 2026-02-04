@@ -1,0 +1,103 @@
+﻿@model Project_Dart.Models.Category
+
+@{
+    ViewData["Title"] = "Create Category";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .dark-card {
+        background-color: #0f0f0f;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+    }
+
+    .dark-card-header {
+        background: linear-gradient(135deg, #8b0000, #400000);
+        border-bottom: 1px solid #2a2a2a;
+    }
+
+    .dark-label {
+        color: #ffb3b3;
+    }
+
+    .dark-input {
+        background-color: #1a1a1a;
+        border: 1px solid #333;
+        color: #f1f1f1;
+    }
+
+        .dark-input:focus {
+            background-color: #1a1a1a;
+            border-color: #b30000;
+            box-shadow: 0 0 0 0.15rem rgba(179, 0, 0, 0.4);
+            color: #fff;
+        }
+
+    .btn-red {
+        background-color: #b30000;
+        border: none;
+        color: #fff;
+    }
+
+        .btn-red:hover {
+            background-color: #8b0000;
+        }
+
+    .btn-dark-outline {
+        border: 1px solid #444;
+        color: #ccc;
+        background: transparent;
+    }
+
+        .btn-dark-outline:hover {
+            background-color: #1f1f1f;
+            color: #fff;
+        }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card dark-card shadow-lg">
+                <div class="card-header dark-card-header">
+                    <h5 class="mb-0 text-light">
+                        <i class="fa fa-folder-plus me-2"></i> Create New Category
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+
+                        <div class="mb-4">
+                            <label asp-for="CategoryName" class="form-label dark-label"></label>
+                            <input asp-for="CategoryName"
+                                   class="form-control dark-input"
+                                   placeholder="Enter category name" />
+                            <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-dark-outline">
+                                <i class="fa fa-arrow-left me-1"></i> Back
+                            </a>
+
+                            <button type="submit" class="btn btn-red px-4">
+                                <i class="fa fa-save me-1"></i> Create
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

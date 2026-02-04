@@ -1,0 +1,92 @@
+﻿@model Project_Dart.Models.Category
+
+@{
+    ViewData["Title"] = "Category Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .dark-card {
+        background-color: #0f0f0f;
+        border: 1px solid #2a2a2a;
+        border-radius: 10px;
+    }
+
+    .dark-card-header {
+        background: linear-gradient(135deg, #8b0000, #400000);
+        border-bottom: 1px solid #2a2a2a;
+    }
+
+    .detail-label {
+        color: #ffb3b3;
+        font-weight: 600;
+    }
+
+    .detail-value {
+        color: #f1f1f1;
+        background-color: #1a1a1a;
+        padding: 10px 14px;
+        border-radius: 6px;
+        border: 1px solid #333;
+    }
+
+    .btn-red {
+        background-color: #b30000;
+        border: none;
+        color: #fff;
+    }
+
+        .btn-red:hover {
+            background-color: #8b0000;
+        }
+
+    .btn-dark-outline {
+        border: 1px solid #444;
+        color: #ccc;
+        background: transparent;
+    }
+
+        .btn-dark-outline:hover {
+            background-color: #1f1f1f;
+            color: #fff;
+        }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card dark-card shadow-lg">
+                <div class="card-header dark-card-header">
+                    <h5 class="mb-0 text-light">
+                        <i class="fa fa-info-circle me-2"></i> Category Details
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <dl class="row mb-4">
+                        <dt class="col-sm-4 detail-label">
+                            Category Name
+                        </dt>
+                        <dd class="col-sm-8">
+                            <div class="detail-value">
+                                @Html.DisplayFor(model => model.CategoryName)
+                            </div>
+                        </dd>
+                    </dl>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-dark-outline">
+                            <i class="fa fa-arrow-left me-1"></i> Back
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-red">
+                            <i class="fa fa-edit me-1"></i> Edit
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

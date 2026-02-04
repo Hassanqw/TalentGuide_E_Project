@@ -1,0 +1,196 @@
+﻿@model Project_Dart.Models.Uploads
+@{
+    Layout = "~/Views/Shared/_NavLayout.cshtml";
+    var suggested = ViewBag.SuggestedVideos as List<Project_Dart.Models.Uploads>;
+}
+
+<style>
+    body {
+        background: #0b0b0b;
+        color: #ffffff;
+    }
+
+    .page-wrap {
+        margin-top: 95px;
+        padding: 20px;
+    }
+
+    .dark-card {
+        background: #141414;
+        border-radius: 14px;
+        padding: 18px;
+        border: 1px solid #222;
+        box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    video {
+        border-radius: 12px;
+        background: black;
+    }
+
+    .video-title {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .meta {
+        color: #bdbdbd;
+        font-size: 14px;
+    }
+
+    .btn-dark-ui {
+        background: #1e1e1e;
+        border: 1px solid #333;
+        color: #fff;
+        border-radius: 25px;
+        padding: 6px 18px;
+    }
+
+        .btn-dark-ui:hover {
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+    .comment-input {
+        background: #121212;
+        border: 1px solid #2a2a2a;
+        color: white;
+        border-radius: 10px;
+    }
+
+    .comment-item {
+        background: #161616;
+        border: 1px solid #242424;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 10px;
+    }
+
+    .suggest-item {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 14px;
+        cursor: pointer;
+    }
+
+    .suggest-thumb {
+        width: 140px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: #000;
+    }
+
+    .suggest-title {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+</style>
+
+<div class="container-fluid page-wrap">
+    <div class="row g-4">
+
+        <!-- VIDEO SECTION -->
+        <div class="col-lg-8">
+            <div class="dark-card">
+
+                <video controls class="w-100">
+                    <source src="@Model.VideoPath" type="video/mp4">
+                </video>
+
+                <div class="video-title mt-3">
+                    @Model.Title
+                </div>
+
+                <div class="meta mb-3">
+                    @Model.Views views • @Model.UploadDate.ToString("dd MMM yyyy")
+                </div>
+
+                <form asp-action="React" method="post" class="d-flex gap-2 mb-3">
+                    <input type="hidden" name="uploadId" value="@Model.Id" />
+
+                    <button name="reaction" value="Like" class="btn btn-dark-ui">
+                        👍 @ViewBag.Likes
+                    </button>
+
+                    <button name="reaction" value="Dislike" class="btn btn-dark-ui">
+                        👎 @ViewBag.Dislikes
+                    </button>
+                </form>
+
+                <hr />
+
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <form asp-action="AddComment" method="post" class="mb-4">
+                        <input type="hidden" name="uploadId" value="@Model.Id" />
+                        <textarea name="text" rows="3"
+                              class="form-control comment-input"
+                              placeholder="Add a comment"></textarea>
+
+                        <button class="btn btn-light mt-2 px-4 rounded-pill">
+                            Comment
+                        </button>
+                    </form>
+                }
+
+                <h5 class="mt-4">Comments (@ViewBag.Comments.Count)</h5>
+
+                @foreach (var c in ViewBag.Comments)
+                {
+                    <div class="comment-item">
+                        <strong>@c.User.UserName</strong>
+                        <small class="meta ms-2">
+                            @c.CreatedAt.ToString("dd MMM yyyy")
+                        </small>
+                        <div class="mt-1">@c.Text</div>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+        <!-- SUGGESTED VIDEOS -->
+        <div class="col-lg-4">
+            <div class="dark-card">
+                <h6 class="mb-3">Suggested Videos</h6>
+
+                @if (suggested != null && suggested.Count > 0)
+                {
+                    @foreach (var v in suggested)
+                    {
+                        <a asp-controller="Videos"
+                           asp-action="Watch"
+                           asp-route-id="@v.Id"
+                           class="text-decoration-none text-white">
+
+                            <div class="suggest-item">
+                                <img src="@v.ThumbnailUrl" class="suggest-thumb" />
+
+                                <div>
+                                    <div class="suggest-title">
+                                        @v.Title
+                                    </div>
+                                    <div class="meta">
+                                        @v.Views views
+                                    </div>
+                                    <div class="meta">
+                                        @v.UploadDate.ToString("dd MMM yyyy")
+                                    </div>
+                                </div>
+                            </div>
+
+                        </a>
+                    }
+                }
+                else
+                {
+                    <div class="meta">No suggestions available</div>
+                }
+
+            </div>
+        </div>
+
+    </div>
+</div>

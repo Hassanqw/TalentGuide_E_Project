@@ -1,0 +1,100 @@
+﻿@model IEnumerable<Project_Dart.Models.Uploads>
+@using Project_Dart.Models
+@{
+    Layout = "_UserLayout";
+}
+
+<!-- ========================= -->
+<!-- CATEGORY BAR -->
+<!-- ========================= -->
+<div class="category-bar mb-4 d-flex gap-2 overflow-auto">
+
+    <!-- ALL -->
+    <a asp-action="Index"
+       asp-route-search="@ViewBag.Search"
+       class="category-item @(ViewBag.SelectedCategory == null ? "active" : "")">
+        All
+    </a>
+
+    <!-- CATEGORIES -->
+    @foreach (var cat in ViewBag.Categories)
+    {
+        <a asp-action="Index"
+           asp-route-categoryId="@cat.Id"
+           asp-route-search="@ViewBag.Search"
+           class="category-item @(ViewBag.SelectedCategory == cat.Id ? "active" : "")">
+            @cat.CategoryName
+        </a>
+    }
+</div>
+
+
+<!-- ========================= -->
+<!-- VIDEOS GRID -->
+<!-- ========================= -->
+<div class="row g-4" >
+    @foreach (var video in Model)
+    {
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+            <div class="video-card">
+                <a asp-controller="Videos"
+                   asp-action="Watch"
+                   asp-route-id="@video.Id"
+                   class="text-decoration-none">
+
+                <img src="@(video.ThumbnailUrl ?? "/images/no-thumbnail.png")" 
+                     class="img-fluid rounded">
+
+                <h6 class="mt-2 text-white">
+                    @video.Title
+                </h6>
+                </a>
+                <small class="text-muted">
+                    @video.Category?.CategoryName • @video.Views views
+                </small>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted mt-5">No videos found.</p>
+}
+<style>
+    .category-bar {
+        padding: 10px;
+    }
+
+    .category-item {
+        padding: 6px 14px;
+        background: #222;
+        color: #fff;
+        border-radius: 20px;
+        text-decoration: none;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+        .category-item:hover {
+            background: #444;
+            color: #fff;
+        }
+
+        .category-item.active {
+            background: red;
+            font-weight: bold;
+        }
+
+    .video-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .video-card h6 {
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+</style>

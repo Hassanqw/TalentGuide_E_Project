@@ -1,0 +1,80 @@
+﻿@model List<Project_Dart.Areas.Identity.Data.ApplicationUser>
+
+<div class="card shadow-sm bg-dark text-light">
+    <div class="card-header bg-secondary d-flex justify-content-between align-items-center text-light">
+        <h5 class="mb-0">
+            <i class="fa fa-users me-2 text-info"></i>Users Management
+        </h5>
+        <span class="badge bg-light text-dark">
+            Total: @Model.Count
+        </span>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-dark align-middle mb-0">
+                <thead class="table-secondary text-dark">
+                    <tr>
+                        <th>User</th>
+                        <th>Status</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center py-4 text-muted">
+                                No users found
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center"
+                                             style="width:40px;height:40px;">
+                                            <i class="fa fa-user"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold">@user.Email</div>
+                                            <small class="text-muted">ID: @user.Id</small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @if (user.IsBlocked)
+                                    {
+                                        <span class="badge rounded-pill bg-danger">
+                                            <i class="fa fa-ban me-1"></i>Blocked
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill bg-success">
+                                            <i class="fa fa-check me-1"></i>Active
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-end">
+                                    <a asp-action="ToggleBlock"
+                                       asp-route-id="@user.Id"
+                                       class="btn btn-sm @(user.IsBlocked ? "btn-outline-success" : "btn-outline-danger")">
+                                        <i class="fa @(user.IsBlocked ? "fa-unlock" : "fa-lock") me-1"></i>
+                                        @(user.IsBlocked ? "Unblock" : "Block")
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
